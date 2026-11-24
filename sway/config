@@ -142,8 +142,9 @@ input type:keyboard {
 # use 'swaymsg -t get_outputs' to get output list
   #map_to_output eDP-1
   #map_to_output DP-4
+  #map_to_output DP-3
 input type:tablet_tool {
-  map_to_output DP-3
+  map_to_output HDMI-A-2
 }
 
 #enable floating for selected applications

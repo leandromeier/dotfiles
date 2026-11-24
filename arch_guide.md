@@ -1,3 +1,5 @@
+# Unofficial helper guide to install Arch Linux
+
 ## Follow the installation guide (under https://wiki.archlinux.org/title/Installation_guide)
 
 ## Partition (if needed, if the current partition seems uncorrupted then just leave it as is): 
