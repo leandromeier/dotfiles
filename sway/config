@@ -107,9 +107,9 @@ bindsym $mod1+b exec "./Documents/dotfiles/scripts/shortcut.sh b"
 
 # Calls a script checking whether an external monitor is connected
 # if yes, toggles primary screen
-bindsym $mod1+s exec  "./Documents/dotfiles/scripts/monitor-off.sh"
+# bindsym $mod1+s exec primary_monitor-off.sh
 # calls a script turning only the primary on 
-bindsym $mod1+m exec  "./Documents/dotfiles/scripts/monitor-external-off.sh"
+# bindsym $mod1+m exec  secondary_monitor_off.sh
 
 ### Input configuration
 # Mouse
@@ -130,15 +130,9 @@ input type:keyboard {
   xkb_variant "de_nodeadkeys"
   xkb_options "caps:swapescape"
 }
-# new:
-# input * { 
-#   xkb_layout ch
-#   xkb_variant de_nodeadkeys
-#   xkb_options caps:swapescape
-# }
 
-#change to 'map_to_output eDP-1' to get the graphics tablet to map to primary monitor
-#change to 'map_to_output DP-3' to get the graphics tablet to map to secondary monitor
+# change to 'map_to_output eDP-1' to get the graphics tablet to map to primary monitor
+# resp. to 'map_to_output DP-3' for the secondary monitor
 # use 'swaymsg -t get_outputs' to get output list
   #map_to_output eDP-1
   #map_to_output DP-4
@@ -149,8 +143,6 @@ input type:tablet_tool {
 
 #enable floating for selected applications
 for_window [app_id="org.gnome.Settings"] floating enable
-# while this enables the settings to float, it does not solve the access unlock problem
-
 
 ### Key bindings
 #
@@ -270,16 +262,16 @@ for_window [app_id="org.gnome.Settings"] floating enable
 #
 
 # # tie workspaces to outputs
-workspace 1 output DP-3
-workspace 2 output DP-3
-workspace 3 output DP-3
-workspace 4 output DP-3
-workspace 5 output DP-3
-workspace 6 output DP-3
-workspace 7 output DP-3
-workspace 8 output DP-3
-workspace 9 output DP-3
-workspace 10 output DP-3
+workspace 1 output HDMI-A-2
+workspace 2 output HDMI-A-2
+workspace 3 output HDMI-A-2
+workspace 4 output HDMI-A-2
+workspace 5 output HDMI-A-2
+workspace 6 output HDMI-A-2
+workspace 7 output HDMI-A-2
+workspace 8 output HDMI-A-2
+workspace 9 output HDMI-A-2
+workspace 10 output HDMI-A-2
 workspace 11 output eDP-1
 workspace 12 output eDP-1
 workspace 13 output eDP-1
@@ -294,7 +286,7 @@ workspace 20 output eDP-1
 # Layout stuff:
 #
     # "split" the current object of your focus
-    bindsym $mod+i splith
+   bindsym $mod+i splith
     bindsym $mod+minus splitv
 
     # Switch the current container between different layout styles
@@ -313,10 +305,7 @@ workspace 20 output eDP-1
     # bindsym $mod+escape focus mode_toggle
 
     # # Move focus to the parent container
-    # bindsym $mod+a focus parent
-
-
-
+    bindsym $mod+a focus parent
 #
 # Resizing containers:
 #
@@ -337,11 +326,6 @@ mode "resize" {
     bindsym Up resize shrink height 5px 
     bindsym Right resize grow width 5px 
 
-    #bindsym $mod+Shift+$left shrink width 1px
-    #bindsym $mod+Shift+$down grow height 1px
-    #bindsym $mod+Shift+$up shrink height 1px
-    #bindsym $mod+Shift+$right grow width 1px
-
     # Return to default mode
     bindsym Return mode "default"
     bindsym Escape mode "default"
@@ -352,10 +336,9 @@ bindsym $mod+r mode "resize"
 default_border pixel 3
 hide_edge_borders smart
 
-set $bg #000000
-set $fg #ffffff
-set $br #40e0d0
-#set $br #940BAD
+set $bg 000000
+set $fg ffffff
+set $br 40e0d0
 
 #class                    border  backgr. text  indicator child_border
 client.focused            $br     $br     $fg   $br       $br
@@ -382,13 +365,10 @@ seat * hide_cursor 8000
 #hide cursor when typing
 seat * hide_cursor when-typing enable
 
-
 #
 # Media keys
 #
 # Pulse Audio controls
-# bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5% 
-# bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5% 
 bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +3% 
 bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -3% 
 bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle 
@@ -397,10 +377,9 @@ bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle   #t
 
 
 # Brightness controls
-bindsym XF86MonBrightnessDown exec brightnessctl set 5%-                      #brightness down
-bindsym XF86MonBrightnessUp exec brightnessctl set +5%                        #brightness up
-# bindsym Shift+XF86MonBrightnessDown exec brightnessctl set 1%-                #brightness down fine
-# bindsym Shift+XF86MonBrightnessUp exec brightnessctl set +1%                  #brightness up fine
+# the script adjusts the value down/up 5% and within set upper and lower bounds
+bindsym XF86MonBrightnessDown exec primary_brightness.sh down
+bindsym XF86MonBrightnessUp exec primary_brightness.sh up
 
 # screen sharing
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway

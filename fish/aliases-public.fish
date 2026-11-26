@@ -66,16 +66,16 @@ alias nj='jupyter notebook'
 # toggle main display (Sway)
 alias tog='swaymsg output eDP-1 toggle'
 
-# load script for external brightness. needs to be passed a number between 1 and 100 
-alias eb='~/Documents/dotfiles/scripts/external-brightness.sh'
+# load script for secondary monitor brightness. needs to be passed a number between 1 and 100 
+alias eb='~/Documents/dotfiles/scripts/secondary_brightness.sh'
 # too lazy to type 'eb'...
-alias h='~/Documents/dotfiles/scripts/external-brightness.sh h'
-alias 20='~/Documents/dotfiles/scripts/external-brightness.sh 20'
-alias 30='~/Documents/dotfiles/scripts/external-brightness.sh 30'
-alias 40='~/Documents/dotfiles/scripts/external-brightness.sh 40'
-alias 50='~/Documents/dotfiles/scripts/external-brightness.sh 50'
-alias 60='~/Documents/dotfiles/scripts/external-brightness.sh 60'
-alias 70='~/Documents/dotfiles/scripts/external-brightness.sh 70'
+alias h='~/Documents/dotfiles/scripts/secondary_brightness.sh h'
+alias 20='~/Documents/dotfiles/scripts/secondary_brightness.sh 20'
+alias 30='~/Documents/dotfiles/scripts/secondary_brightness.sh 30'
+alias 40='~/Documents/dotfiles/scripts/secondary_brightness.sh 40'
+alias 50='~/Documents/dotfiles/scripts/secondary_brightness.sh 50'
+alias 60='~/Documents/dotfiles/scripts/secondary_brightness.sh 60'
+alias 70='~/Documents/dotfiles/scripts/secondary_brightness.sh 70'
 
 # 7zip 
 alias zip='7z a -tzip'

@@ -4,7 +4,7 @@
 # will be loaded automatically
 key=$1
 # h is passed to query current brightness
-# valid options are integers between 0 and 100
+# valid options are integers between 10 and 100
 #
 case $key in
     h ) ddcutil getvcp 10 ;;
