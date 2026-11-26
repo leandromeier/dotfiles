@@ -55,13 +55,15 @@ get word suggestions: z=
 2. 'sudo parted /dev/sd[x]'
 3. (parted) 'print'
 4. (parted) 'mklabel', then answer label type 'msdos'
-5. (parted) 'mkpart', then answer partition type (primary) and file system type (eg ext4), as well as Start (0%) and End (100%) (the '%' are part of the commands!)
+5. (parted) 'mkpart', then answer partition type (primary) and file system type (eg exfat), as well as Start (0%) and End (100%) (the '%' are part of the commands!)
 6. (parted) 'print' again to see what we created
 7. (parted) 'align-check' to check partition alignment
 8. Reformat: 'mkfs.exfat -L "name" /dev/sd[x]1' (or 'mkfs.ext4 /dev/sd[x]1' if you want ext4)
 Note: 
     - this needs the package 'exfatprogs' 
     - the name length is rather short
+    - you might need to use the -F flag to force overwrite 
+
 If in ext4 no permission to write etc. exists afterwards, try to fix access rights by running
     'sudo chown -R USER:USER /path/to/mountpoint/'
 However, most likely someone on some other device will run into access problems sooner or later.
