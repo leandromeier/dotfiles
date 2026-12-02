@@ -1031,10 +1031,26 @@ snippet inc "includegraphics" b
 \includegraphics[$1]{$0}
 endsnippet
 
-snippet tikz "tikzpicture" b
-\begin{tikzpicture}
+# basic tikzdc with 2 nodes and one arrow
+snippet tikz "tikz diagram" b
+\begin{tikzcd}
+  $1 & $2
+    \arrow["$3", from=1-1, to=1-2]
   $0
-\end{tikzpicture}
+\end{tikzcd}
+endsnippet
+
+# basic square tikzdc with 4 nodes and arrows
+snippet tiksq "tikz square" b
+\begin{tikzcd}
+   $1 & $2  \\
+   $3 & $4
+	\arrow["$5", from=1-1, to=1-2]
+	\arrow["$6", from=1-1, to=2-1]
+	\arrow["$7", from=1-2, to=2-2]
+	\arrow["$8", from=2-1, to=2-2]
+  $0
+\end{tikzcd}
 endsnippet
 
 # commutative diagram templates
@@ -1612,8 +1628,8 @@ endsnippet
 context "not math()"
 snippet AI "AI prompt" i
 \color{white} 
-\tiny
-.\\\\
+\tiny\\\\
+$1
 \normalsize
 \color{black} 
 $0

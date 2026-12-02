@@ -382,7 +382,10 @@ bindsym XF86MonBrightnessDown exec primary_brightness.sh down
 bindsym XF86MonBrightnessUp exec primary_brightness.sh up
 
 # screen sharing
-exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+# exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+#
+# exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland
+# xwayland enable
 
 include /etc/sway/config.d/*
 
