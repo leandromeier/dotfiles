@@ -387,5 +387,20 @@ bindsym XF86MonBrightnessUp exec primary_brightness.sh up
 # exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland
 # xwayland enable
 
+# Start gnome-keyring-daemon
+# 1. Ensure DBus knows about the Wayland session
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+
+# 2. Start the keyring daemon and export its variables to the session
+exec gnome-keyring-daemon --start --components=secrets
+
+# exec hash dbus-update-activation-environment 2>/dev/null && \
+#      dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+
+# exec gnome-keyring-daemon --start --components=secrets
+
+# polkit to pop up a window asking for login credentials to gnome-keyring
+# exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+
 include /etc/sway/config.d/*
 
