@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # takes an argument (up / down) and executes
-# brightnessctl +/-5%, if the final value is in (lowerBound, upperBound)
+# brightnessctl +/-5%, if the final value is in range (lowerBound, upperBound)
 # values outside that range are ignored, as is all input besides up/down
+#
+# author: Leandro Meier
 
 signal=$1
 lowerBound=5

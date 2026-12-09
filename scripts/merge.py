@@ -26,9 +26,6 @@ if __name__ == "__main__":
         sys.exit()
         
         # todos:
-        # check if the merging and csv files exist already
-
-    else:
         for path in sys.argv[1:]:
             if os.path.exists(path) == False:
                 print("Path doesn't exist: {}".format(path))

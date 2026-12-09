@@ -1,5 +1,8 @@
 #! /bin/bash
 # turn primary monitor off/on if external monitor is detected
+#
+# author: Leandro Meier
+
 if [[ $(swaymsg output eDP-1 --raw | jq .[0].success) -eq "false" ]]; then
       swaymsg output eDP-1 enable
 fi

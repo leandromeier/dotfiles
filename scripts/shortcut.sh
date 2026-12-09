@@ -1,5 +1,6 @@
 #!/bin/bash
-#heavily edited (original by Gilles Castel)
+# originally by Gilles Castel
+# edited by Leandro Meier
 
 key="$1"
 case $key in

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # Short python script to unmerge pdf into specified page lenghts 
 # that are given by a csv file 
+# caveat: at the moment, this only works if the file to split is named
+# filename_merged.pdf and the page numers data is in a file
+# filename_tracking.csv, and both files lie in the same folder
 
 # created by: Leandro Meier
 
@@ -9,9 +12,6 @@ import os, sys, re
 import pypdf
 import csv
 import string
-# fitz is in the library python-pymupdf
-# import fitz
-# import pdfreader
 from pypdf import PdfReader, PdfWriter
 from pathlib import Path
 
