@@ -3,3 +3,4 @@
 SETUVAR --export SSH_AGENT_PID:2772
 SETUVAR --export SSH_AUTH_SOCK:/home/leandro/\x2ekeychain/0nTR56aM\x2es
 SETUVAR __fish_initialized:4300
+SETUVAR fish_user_paths:/home/leandro/\x2elocal/bin

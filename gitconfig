@@ -1,7 +1,0 @@
-[user]
-	email = leandromeier.nb@gmail.com
-	name = Leandro
-[init]
-  defaultBranch = main
-[pull]
-  rebase = false
